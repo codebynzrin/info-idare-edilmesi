@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müştəri paneli — DataGuard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="page-dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand brand-light" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4 6.5v5.2c0 4.5 3.2 8.2 8 9.3 4.8-1.1 8-4.8 8-9.3V6.5L12 3Z" />
+            <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+          </svg>
+        </span>
+        <span class="brand-text">DataGuard</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Panel naviqasiyası">
+        <a class="side-link is-active" href="#home" data-target="home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          Ana səhifə
+        </a>
+        <a class="side-link" href="#profile" data-target="profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Profilim
+        </a>
+        <a class="side-link" href="#add" data-target="add">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Məlumat əlavə et
+        </a>
+        <a class="side-link" href="#list" data-target="list">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Məlumatlarım
+        </a>
+        <a class="side-link" href="#edit" data-target="edit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Məlumatları redaktə et
+        </a>
+        <a class="side-link" href="#delete" data-target="delete">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+          Məlumatları sil
+        </a>
+        <a class="side-link" href="#analysis" data-target="analysis">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg>
+          Analiz
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mini-user">
+          <span class="avatar" data-user-initials>--</span>
+          <span class="mini-user-name" data-user-short>İstifadəçi</span>
+        </div>
+        <button class="btn btn-outline btn-block btn-sm" type="button" data-logout>
+          Çıxış
+        </button>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <p class="app-eyebrow">Müştəri paneli</p>
+          <h1 data-page-title>Salam, <span data-user-firstname>istifadəçi</span> 👋</h1>
+        </div>
+        <div class="app-header-actions">
+          <span class="status-pill"><span class="status-dot"></span> Sessiya aktiv</span>
+        </div>
+      </header>
+
+      <div class="loading-state" data-loading>
+        <span class="spinner spinner-dark" aria-hidden="true"></span>
+        Panel yüklənir...
+      </div>
+
+      <div class="panel-content" data-content hidden>
+
+        <!-- ============ 1. Ana səhifə ============ -->
+        <section class="view" id="home" data-view="home">
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-label">Ümumi məlumat</span>
+              <strong class="stat-value" data-stat-records>0</strong>
+              <span class="stat-note">Sistemdə saxlanan qeyd sayı</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Natamam qeyd</span>
+              <strong class="stat-value stat-warn-value" data-stat-incomplete>0</strong>
+              <span class="stat-note">Boş və ya yanlış sahəsi olan</span>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Təkrar qeyd</span>
+              <strong class="stat-value stat-danger-value" data-stat-duplicates>0</strong>
+              <span class="stat-note">Dublikat qruplarındaki məlumatlar</span>
+            </article>
+
+            <article class="stat-card stat-card-accent">
+              <span class="stat-label">Düzgün məlumat</span>
+              <strong class="stat-value stat-ok" data-stat-correct>0</strong>
+              <span class="stat-note">Problem aşkarlanmayan qeydlər</span>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel-card">
+              <header class="panel-card-head">
+                <h2>Sistem haqqında</h2>
+                <span class="pill pill-soft">DataGuard</span>
+              </header>
+
+              <div class="placeholder-block">
+                <p>
+                  DataGuard müştəri bazanızdakı <strong>natamam</strong> və
+                  <strong>təkrar</strong> məlumatları avtomatik aşkarlayır. Hər qeyd ad, soyad,
+                  e-poçt, telefon, ünvan və əlavə məlumat üzrə yoxlanılır; eyni e-poçt, telefon
+                  və ya ad-soyad uyğunluğu ayrıca qruplaşdırılır.
+                </p>
+                <ul class="checklist">
+                  <li class="is-done">Qeydiyyat, giriş və təhlükəsiz sessiya</li>
+                  <li class="is-done">Məlumat əlavə etmə, redaktə və silmə</li>
+                  <li class="is-done">Natamam sahələrin aşkarlanması</li>
+                  <li class="is-done">E-poçt, telefon və ad-soyad üzrə təkrar aşkarlanması</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <header class="panel-card-head">
+                <h2>Sürətli keçidlər</h2>
+                <span class="pill pill-soft">Əməliyyatlar</span>
+              </header>
+
+              <div class="quick-grid">
+                <button class="quick-action" type="button" data-goto="add">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                  <span class="quick-text">
+                    <strong>Məlumat əlavə et</strong>
+                    <small>Yeni müştəri qeydi yaradın</small>
+                  </span>
+                </button>
+
+                <button class="quick-action" type="button" data-goto="list">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  </span>
+                  <span class="quick-text">
+                    <strong>Məlumatlarım</strong>
+                    <small>Bütün qeydlərə baxın</small>
+                  </span>
+                </button>
+
+                <button class="quick-action" type="button" data-goto="analysis">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg>
+                  </span>
+                  <span class="quick-text">
+                    <strong>Analiz nəticələri</strong>
+                    <small>Natamam və təkrar məlumatlar</small>
+                  </span>
+                </button>
+
+                <button class="quick-action" type="button" data-goto="profile">
+                  <span class="quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                  </span>
+                  <span class="quick-text">
+                    <strong>Profilim</strong>
+                    <small>Hesab məlumatlarınız</small>
+                  </span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ 2. Profilim ============ -->
+        <section class="view" id="profile" data-view="profile" hidden>
+          <div class="content-grid">
+            <article class="panel-card">
+              <header class="panel-card-head">
+                <h2>Profil məlumatları</h2>
+                <span class="pill pill-soft">Hesab</span>
+              </header>
+
+              <div class="profile-hero">
+                <span class="avatar avatar-lg" data-profile-initials>--</span>
+                <div>
+                  <strong data-user-fullname>—</strong>
+                  <small data-user-email>—</small>
+                </div>
+              </div>
+
+              <dl class="profile-list">
+                <div class="profile-row">
+                  <dt>Ad</dt>
+                  <dd data-user-firstname-2>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Soyad</dt>
+                  <dd data-user-lastname>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>E-poçt</dt>
+                  <dd data-user-email-2>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Telefon</dt>
+                  <dd data-user-phone>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>İstifadəçi ID</dt>
+                  <dd class="mono" data-user-id>—</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="panel-card">
+              <header class="panel-card-head">
+                <h2>Hesab vəziyyəti</h2>
+                <span class="pill pill-soft">Sessiya</span>
+              </header>
+
+              <dl class="profile-list">
+                <div class="profile-row">
+                  <dt>Hesab statusu</dt>
+                  <dd><span class="badge-ok">Aktiv</span></dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Qeydiyyat tarixi</dt>
+                  <dd data-registered-date>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Son giriş</dt>
+                  <dd data-last-login>—</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Məlumat qeydləri</dt>
+                  <dd data-profile-records>0</dd>
+                </div>
+              </dl>
+
+              <p class="panel-note">
+                Profil məlumatları qeydiyyat zamanı daxil etdiyiniz məlumatlardır.
+                Məlumat qeydlərinizi «Məlumatlarım» bölməsindən idarə edə bilərsiniz.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ 3. Məlumat əlavə et ============ -->
+        <section class="view" id="add" data-view="add" hidden>
+          <article class="panel-card panel-card-narrow">
+            <header class="panel-card-head">
+              <h2>Yeni məlumat əlavə et</h2>
+              <span class="pill pill-soft">MongoDB</span>
+            </header>
+
+            <form class="form" data-record-form novalidate>
+              <div class="form-row">
+                <div class="form-group" data-field="firstName">
+                  <label for="recordFirstName">Ad</label>
+                  <input id="recordFirstName" name="firstName" type="text" placeholder="Məsələn: Aysel" autocomplete="off" required />
+                  <small class="field-error" data-error-for="firstName"></small>
+                </div>
+
+                <div class="form-group" data-field="lastName">
+                  <label for="recordLastName">Soyad</label>
+                  <input id="recordLastName" name="lastName" type="text" placeholder="Məsələn: Məmmədova" autocomplete="off" required />
+                  <small class="field-error" data-error-for="lastName"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" data-field="email">
+                  <label for="recordEmail">E-poçt</label>
+                  <input id="recordEmail" name="email" type="email" placeholder="ad@sirket.az" autocomplete="off" required />
+                  <small class="field-error" data-error-for="email"></small>
+                </div>
+
+                <div class="form-group" data-field="phone">
+                  <label for="recordPhone">Telefon nömrəsi</label>
+                  <input id="recordPhone" name="phone" type="tel" placeholder="0501234567" autocomplete="off" required />
+                  <small class="field-error" data-error-for="phone"></small>
+                </div>
+              </div>
+
+              <div class="form-group" data-field="address">
+                <label for="recordAddress">Ünvan</label>
+                <input id="recordAddress" name="address" type="text" placeholder="Şəhər, küçə, bina" autocomplete="off" />
+                <small class="field-hint">Boş buraxıla bilər — analizdə natamam kimi göstəriləcək.</small>
+                <small class="field-error" data-error-for="address"></small>
+              </div>
+
+              <div class="form-group" data-field="note">
+                <label for="recordNote">Əlavə məlumat</label>
+                <textarea id="recordNote" name="note" rows="3" placeholder="Qeyd, şərh və ya əlavə təfərrüat"></textarea>
+                <small class="field-error" data-error-for="note"></small>
+              </div>
+
+              <div class="form-alert" data-record-alert role="alert" hidden></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" data-record-submit>
+                  <span data-submit-text>Məlumatı yadda saxla</span>
+                  <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+                </button>
+                <button class="btn btn-ghost" type="reset">Formu təmizlə</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <!-- ============ 4/5/6. Məlumatlarım (siyahı, redaktə, sil) ============ -->
+        <section class="view" id="list" data-view="list" hidden>
+          <div class="list-hint" data-list-hint hidden></div>
+
+          <article class="panel-card">
+            <header class="panel-card-head">
+              <h2>Məlumatlarım</h2>
+              <span class="pill pill-soft" data-records-count>0 qeyd</span>
+            </header>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" placeholder="Ad, e-poçt, telefon və ya ünvan üzrə axtar" data-records-search aria-label="Məlumatlarda axtar" />
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" data-records-refresh>Yenilə</button>
+            </div>
+
+            <div class="table-wrap" data-records-table-wrap>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ad, soyad</th>
+                    <th>E-poçt</th>
+                    <th>Telefon</th>
+                    <th>Ünvan</th>
+                    <th>Əlavə məlumat</th>
+                    <th>Yenilənib</th>
+                    <th class="col-actions">Əməliyyat</th>
+                  </tr>
+                </thead>
+                <tbody data-records-body></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" data-records-empty hidden>
+              <strong>Hələ məlumat əlavə edilməyib</strong>
+              <p>İlk müştəri qeydini yaratmaq üçün «Məlumat əlavə et» bölməsinə keçin.</p>
+              <button class="btn btn-primary btn-sm" type="button" data-goto="add">Məlumat əlavə et</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 7. Analiz ============ -->
+        <section class="view" id="analysis" data-view="analysis" hidden>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-label">Ümumi məlumat</span>
+              <strong class="stat-value" data-analysis-total>0</strong>
+              <span class="stat-note">Analizə daxil edilən qeydlər</span>
+            </article>
+
+            <article class="stat-card stat-card-warn">
+              <span class="stat-label">Natamam məlumat</span>
+              <strong class="stat-value stat-warn-value" data-analysis-incomplete>0</strong>
+              <span class="stat-note">Çatışmayan sahəsi olan qeydlər</span>
+            </article>
+
+            <article class="stat-card stat-card-danger">
+              <span class="stat-label">Təkrar məlumat</span>
+              <strong class="stat-value stat-danger-value" data-analysis-duplicates>0</strong>
+              <span class="stat-note">Dublikat qruplarındaki qeydlər</span>
+            </article>
+
+            <article class="stat-card stat-card-ok">
+              <span class="stat-label">Düzgün məlumat</span>
+              <strong class="stat-value stat-ok" data-analysis-correct>0</strong>
+              <span class="stat-note">Heç bir problemi olmayan qeydlər</span>
+            </article>
+          </div>
+
+          <article class="panel-card quality-card">
+            <div class="quality-head">
+              <div>
+                <h2>Keyfiyyət balı</h2>
+                <p class="quality-note">
+                  Son analiz: <span data-analysis-updated>hələ aparılmayıb</span>
+                  <span data-analysis-duration></span>
+                </p>
+              </div>
+
+              <div class="quality-actions">
+                <span class="quality-score" data-analysis-score>—</span>
+                <a
+                  class="btn btn-outline btn-sm"
+                  href="/api/analysis/export.xlsx"
+                  download
+                  data-analysis-export
+                >
+                  Excel-ə yüklə
+                </a>
+                <button class="btn btn-primary btn-sm" type="button" data-analysis-refresh>
+                  <span data-refresh-text>Məlumatları yenidən analiz et</span>
+                  <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="progress quality-progress"><span data-quality-bar style="width: 0%"></span></div>
+
+            <p class="quality-legend">
+              <span><span class="dot dot-ok"></span> Düzgün: <strong data-quality-correct>0</strong></span>
+              <span><span class="dot dot-warn"></span> Natamam: <strong data-quality-incomplete>0</strong></span>
+              <span><span class="dot dot-danger"></span> Təkrar: <strong data-quality-duplicate>0</strong></span>
+              <span><span class="dot dot-muted"></span> Ümumi: <strong data-quality-total>0</strong></span>
+            </p>
+          </article>
+
+          <article class="panel-card">
+            <header class="panel-card-head">
+              <h2>Natamam məlumatlar</h2>
+              <span class="pill pill-warn" data-incomplete-badge>0 qeyd</span>
+            </header>
+
+            <div class="dup-stats">
+              <div class="dup-stat">
+                <span class="dup-stat-label">Kritik</span>
+                <strong class="stat-danger-value" data-incomplete-critical>0</strong>
+                <span class="dup-stat-note">Vacib sahə çatışmır</span>
+              </div>
+              <div class="dup-stat">
+                <span class="dup-stat-label">Tövsiyə</span>
+                <strong class="stat-warn-value" data-incomplete-warning>0</strong>
+                <span class="dup-stat-note">Yalnız əlavə sahələr boşdur</span>
+              </div>
+            </div>
+
+            <div class="table-wrap" data-incomplete-table>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ad, soyad</th>
+                    <th>E-poçt</th>
+                    <th>Telefon</th>
+                    <th>Çatışmayan / yanlış məlumat</th>
+                    <th>Səviyyə</th>
+                    <th class="col-actions">Əməliyyat</th>
+                  </tr>
+                </thead>
+                <tbody data-incomplete-body></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state empty-state-sm" data-incomplete-empty hidden>
+              <strong>Natamam qeyd yoxdur</strong>
+              <p>Bütün məlumatların sahələri doldurulub və formatlar düzgündür.</p>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <header class="panel-card-head">
+              <h2>Təkrarlanan məlumatlar</h2>
+              <span class="pill pill-warn" data-duplicates-badge>0 qrup</span>
+            </header>
+
+            <div class="dup-stats">
+              <div class="dup-stat">
+                <span class="dup-stat-label">Eyni e-poçt</span>
+                <strong data-dup-email>0</strong>
+                <span class="dup-stat-note">qrup · <span data-dup-email-records>0</span> qeyd</span>
+              </div>
+              <div class="dup-stat">
+                <span class="dup-stat-label">Eyni telefon</span>
+                <strong data-dup-phone>0</strong>
+                <span class="dup-stat-note">qrup · <span data-dup-phone-records>0</span> qeyd</span>
+              </div>
+              <div class="dup-stat">
+                <span class="dup-stat-label">Ad və soyad</span>
+                <strong data-dup-name>0</strong>
+                <span class="dup-stat-note">qrup · <span data-dup-name-records>0</span> qeyd</span>
+              </div>
+            </div>
+
+            <div class="analysis-list" data-duplicates-list></div>
+
+            <div class="empty-state empty-state-sm" data-duplicates-empty hidden>
+              <strong>Təkrar qeyd yoxdur</strong>
+              <p>Eyni e-poçt, telefon və ya ad-soyad ilə qeyd tapılmadı.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <div class="form-alert form-alert-inline" data-dashboard-alert role="alert" hidden></div>
+    </main>
+  </div>
+
+  <!-- ============ Redaktə modalı ============ -->
+  <div class="modal" data-edit-modal hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <header class="modal-head">
+        <h2 id="editModalTitle">Məlumatı redaktə et</h2>
+        <button class="modal-close" type="button" data-modal-close aria-label="Bağla">×</button>
+      </header>
+
+      <form class="form modal-form" data-edit-form novalidate>
+        <div class="form-row">
+          <div class="form-group" data-field="firstName">
+            <label for="editFirstName">Ad</label>
+            <input id="editFirstName" name="firstName" type="text" required />
+            <small class="field-error" data-error-for="firstName"></small>
+          </div>
+          <div class="form-group" data-field="lastName">
+            <label for="editLastName">Soyad</label>
+            <input id="editLastName" name="lastName" type="text" required />
+            <small class="field-error" data-error-for="lastName"></small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" data-field="email">
+            <label for="editEmail">E-poçt</label>
+            <input id="editEmail" name="email" type="email" required />
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+          <div class="form-group" data-field="phone">
+            <label for="editPhone">Telefon nömrəsi</label>
+            <input id="editPhone" name="phone" type="tel" required />
+            <small class="field-error" data-error-for="phone"></small>
+          </div>
+        </div>
+
+        <div class="form-group" data-field="address">
+          <label for="editAddress">Ünvan</label>
+          <input id="editAddress" name="address" type="text" />
+          <small class="field-error" data-error-for="address"></small>
+        </div>
+
+        <div class="form-group" data-field="note">
+          <label for="editNote">Əlavə məlumat</label>
+          <textarea id="editNote" name="note" rows="3"></textarea>
+          <small class="field-error" data-error-for="note"></small>
+        </div>
+
+        <div class="form-alert" data-edit-alert role="alert" hidden></div>
+
+        <div class="form-actions form-actions-end">
+          <button class="btn btn-ghost" type="button" data-modal-close>Ləğv et</button>
+          <button class="btn btn-primary" type="submit" data-edit-submit>
+            <span data-submit-text>Dəyişiklikləri yadda saxla</span>
+            <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ Silmə modalı ============ -->
+  <div class="modal" data-delete-modal hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <header class="modal-head">
+        <h2 id="deleteModalTitle">Məlumatı sil</h2>
+        <button class="modal-close" type="button" data-modal-close aria-label="Bağla">×</button>
+      </header>
+
+      <p class="modal-text">
+        <strong data-delete-name>Bu qeyd</strong> həmişəlik silinəcək. Bu əməliyyatı geri
+        qaytarmaq mümkün deyil.
+      </p>
+
+      <div class="form-alert" data-delete-alert role="alert" hidden></div>
+
+      <div class="form-actions form-actions-end">
+        <button class="btn btn-ghost" type="button" data-modal-close>Ləğv et</button>
+        <button class="btn btn-danger" type="button" data-delete-confirm>
+          <span data-delete-text>Bəli, sil</span>
+          <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Müqayisə modalı ============ -->
+  <div class="modal" data-compare-modal hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <header class="modal-head">
+        <h2 id="compareModalTitle">Təkrar qeydləri müqayisə et</h2>
+        <button class="modal-close" type="button" data-modal-close aria-label="Bağla">×</button>
+      </header>
+
+      <p class="modal-text" data-compare-subtitle></p>
+
+      <div class="table-wrap" data-compare-body></div>
+
+      <div class="form-actions form-actions-end">
+        <button class="btn btn-outline" type="button" data-modal-close>Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/records.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

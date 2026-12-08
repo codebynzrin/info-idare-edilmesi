@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qeydiyyat — DataGuard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="page-auth">
+  <div class="auth-layout">
+    <aside class="auth-aside">
+      <a class="brand brand-light" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4 6.5v5.2c0 4.5 3.2 8.2 8 9.3 4.8-1.1 8-4.8 8-9.3V6.5L12 3Z" />
+            <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+          </svg>
+        </span>
+        <span class="brand-text">DataGuard</span>
+      </a>
+
+      <div class="aside-body">
+        <h1>Məlumat keyfiyyəti ilə başlayın</h1>
+        <p>Hesab yaradın — şəxsi panelinizdə natamam və təkrar məlumatları izləmək üçün ilk addım budur.</p>
+
+        <ul class="aside-list">
+          <li>Təkrar e-poçt qeydiyyatı bloklanır</li>
+          <li>Telefon nömrəsi vahid formata salınır</li>
+          <li>Şifrə bcrypt ilə şifrələnir</li>
+          <li>Məlumatlar MongoDB-də saxlanılır</li>
+        </ul>
+      </div>
+
+      <p class="aside-foot">Node.js · Express · MongoDB</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <header class="auth-head">
+          <h2>Qeydiyyat</h2>
+          <p>Yeni hesab yaratmaq üçün aşağıdakı məlumatları doldurun.</p>
+        </header>
+
+        <form id="registerForm" class="form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Ad</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Nadir" required />
+              <small class="field-error" data-error-for="firstName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Soyad</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Məmmədli" required />
+              <small class="field-error" data-error-for="lastName"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-poçt</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="ad@sirket.az" required />
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telefon nömrəsi</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">+994</span>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="50 123 45 67" required />
+            </div>
+            <small class="field-hint">Azərbaycan nömrəsi: 050 123 45 67 və ya 501234567</small>
+            <small class="field-error" data-error-for="phone"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Şifrə</label>
+            <div class="input-with-toggle">
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Ən azı 8 simvol" required />
+              <button type="button" class="toggle-password" data-toggle-for="password" aria-label="Şifrəni göstər">
+                Göstər
+              </button>
+            </div>
+            <div class="strength" aria-hidden="true">
+              <div class="strength-track"><span class="strength-bar" data-strength-bar></span></div>
+              <small class="strength-text" data-strength-text>Şifrə: hərf və rəqəm ehtiva etməlidir</small>
+            </div>
+            <small class="field-error" data-error-for="password"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Şifrənin təkrarı</label>
+            <div class="input-with-toggle">
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Şifrəni təkrar yazın" required />
+              <button type="button" class="toggle-password" data-toggle-for="confirmPassword" aria-label="Şifrəni göstər">
+                Göstər
+              </button>
+            </div>
+            <small class="field-error" data-error-for="confirmPassword"></small>
+          </div>
+
+          <div class="form-alert" data-form-alert role="alert" hidden></div>
+
+          <button class="btn btn-primary btn-block" type="submit" data-submit>
+            <span data-submit-text>Hesab yarat</span>
+            <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Artıq hesabınız var? <a href="/login.html">Daxil olun</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>
