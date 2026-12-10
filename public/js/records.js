@@ -8,6 +8,10 @@
 const Records = (() => {
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
+  const IMPORT_MAX_BYTES = 4 * 1024 * 1024;
+  const IMPORT_EXTENSIONS = ['.csv', '.xlsx', '.xlsm'];
+  const TEMPLATE_NAME = 'isci-melumatlari-numune.csv';
+
   const state = {
     list: [],
     filter: '',
@@ -51,6 +55,15 @@ const Records = (() => {
     el.deleteName = document.querySelector('[data-delete-name]');
     el.deleteAlert = document.querySelector('[data-delete-alert]');
     el.deleteConfirm = document.querySelector('[data-delete-confirm]');
+
+    el.importForm = document.querySelector('[data-import-form]');
+    el.importDrop = document.querySelector('[data-import-drop]');
+    el.importFile = document.querySelector('[data-import-file]');
+    el.importFilename = document.querySelector('[data-import-filename]');
+    el.importAlert = document.querySelector('[data-import-alert]');
+    el.importErrors = document.querySelector('[data-import-errors]');
+    el.importSubmit = document.querySelector('[data-import-submit]');
+    el.importTemplate = document.querySelector('[data-import-template]');
   }
 
   function toggleSpinner(button, visible) {
@@ -420,6 +433,173 @@ const Records = (() => {
     });
   }
 
+  /* ------------------------- Excel/CSV yükləmə ------------------------- */
+
+  function selectedImportFile() {
+    return el.importFile && el.importFile.files ? el.importFile.files[0] : null;
+  }
+
+  function showImportFileName() {
+    const file = selectedImportFile();
+
+    if (!el.importFilename) return;
+
+    if (!file) {
+      el.importFilename.hidden = true;
+      el.importFilename.textContent = '';
+      return;
+    }
+
+    const sizeKb = Math.max(1, Math.round(file.size / 1024));
+    el.importFilename.hidden = false;
+    el.importFilename.textContent = `${file.name} · ${sizeKb} KB`;
+  }
+
+  function clearImportErrors() {
+    if (!el.importErrors) return;
+    el.importErrors.hidden = true;
+    el.importErrors.innerHTML = '';
+  }
+
+  function showImportErrors(errors) {
+    if (!el.importErrors || !Array.isArray(errors) || errors.length === 0) return;
+
+    el.importErrors.hidden = false;
+    el.importErrors.innerHTML = `
+      <strong>Yüklənməyən sətirlər:</strong>
+      <ul>
+        ${errors
+          .map((error) => `<li>Sətir ${Number(error.row)}: ${Ui.escapeHtml(error.message)}</li>`)
+          .join('')}
+      </ul>`;
+  }
+
+  function downloadTemplate() {
+    const rows = [
+      ['Ad', 'Soyad', 'E-poçt', 'Telefon', 'Ünvan', 'Əlavə məlumat'],
+      ['Aysel', 'Məmmədova', 'aysel@example.com', '0501234567', 'Bakı, Nizami küç. 10', 'Mühasibat'],
+      ['Rəşad', 'Əliyev', 'rashad@example.com', '0557654321', '', 'Satış'],
+    ];
+
+    const csv = `\uFEFF${rows
+      .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(','))
+      .join('\r\n')}`;
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = TEMPLATE_NAME;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function bindImportEvents() {
+    if (!el.importForm || !el.importFile) return;
+
+    el.importFile.addEventListener('change', () => {
+      Ui.clearAlert(el.importAlert);
+      clearImportErrors();
+      showImportFileName();
+    });
+
+    if (el.importDrop) {
+      el.importDrop.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        el.importDrop.classList.add('is-over');
+      });
+
+      el.importDrop.addEventListener('dragleave', () => {
+        el.importDrop.classList.remove('is-over');
+      });
+
+      el.importDrop.addEventListener('drop', (event) => {
+        event.preventDefault();
+        el.importDrop.classList.remove('is-over');
+
+        const file = event.dataTransfer?.files?.[0];
+        if (!file) return;
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        el.importFile.files = transfer.files;
+
+        Ui.clearAlert(el.importAlert);
+        clearImportErrors();
+        showImportFileName();
+      });
+    }
+
+    el.importForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      Ui.clearAlert(el.importAlert);
+      clearImportErrors();
+
+      const file = selectedImportFile();
+
+      if (!file) {
+        Ui.setAlert(el.importAlert, 'Əvvəlcə CSV və ya Excel faylı seçin.', 'error');
+        return;
+      }
+
+      const name = file.name.toLowerCase();
+      const extensionOk = IMPORT_EXTENSIONS.some((extension) => name.endsWith(extension));
+
+      if (!extensionOk) {
+        Ui.setAlert(el.importAlert, 'Yalnız .csv və ya .xlsx faylı yükləmək olar.', 'error');
+        return;
+      }
+
+      if (file.size > IMPORT_MAX_BYTES) {
+        Ui.setAlert(el.importAlert, 'Fayl 4 MB-dan böyükdür. Faylı kiçildin.', 'error');
+        return;
+      }
+
+      toggleSpinner(el.importSubmit, true);
+      const result = await Api.importRecords(file);
+      toggleSpinner(el.importSubmit, false);
+
+      if (result.status === 401) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      if (!result.ok) {
+        Ui.setAlert(
+          el.importAlert,
+          result.data?.message || 'Faylı yükləmək mümkün olmadı.',
+          'error'
+        );
+        showImportErrors(result.data?.errors);
+        return;
+      }
+
+      const imported = Number(result.data?.imported || 0);
+      const failed = Number(result.data?.failed || 0);
+
+      Ui.setAlert(
+        el.importAlert,
+        failed > 0
+          ? `${imported} məlumat əlavə edildi, ${failed} sətir yüklənmədi.`
+          : `${imported} məlumat uğurla əlavə edildi.`,
+        'success'
+      );
+
+      showImportErrors(result.data?.errors);
+
+      el.importForm.reset();
+      showImportFileName();
+
+      await refresh();
+    });
+
+    el.importTemplate?.addEventListener('click', downloadTemplate);
+  }
+
   /**
    * Siyahı bölməsi üçün qısa məlumat zolağı (redaktə/sil rejimləri).
    */
@@ -459,6 +639,7 @@ const Records = (() => {
     if (!el.form || !el.tbody) return;
 
     bindEvents();
+    bindImportEvents();
     loadRecords().then((loaded) => {
       if (loaded) onChange();
     });
