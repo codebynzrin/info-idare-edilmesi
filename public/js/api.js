@@ -85,6 +85,48 @@ const Api = {
     return this.request(`/records/${id}`, { method: 'DELETE' });
   },
 
+  /**
+   * Excel/CSV faylını xam gövdə kimi yükləyir.
+   */
+  async importRecords(file) {
+    let response;
+
+    try {
+      response = await fetch(`/api/records/import?filename=${encodeURIComponent(file.name)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        credentials: 'same-origin',
+        body: file,
+      });
+    } catch (error) {
+      return {
+        ok: false,
+        status: 0,
+        data: {
+          success: false,
+          message: 'Serverlə əlaqə yaratmaq mümkün olmadı. Bağlantınızı yoxlayın.',
+        },
+      };
+    }
+
+    let data = null;
+
+    try {
+      data = await response.json();
+    } catch (error) {
+      data = null;
+    }
+
+    return {
+      ok: response.ok,
+      status: response.status,
+      data: data || {
+        success: false,
+        message: 'Serverdən gözlənilməz cavab alındı.',
+      },
+    };
+  },
+
   analysis() {
     return this.request('/analysis');
   },
