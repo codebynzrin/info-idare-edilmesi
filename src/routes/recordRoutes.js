@@ -11,6 +11,7 @@ const {
   createRecord,
   updateRecord,
   deleteRecord,
+  importRecords,
 } = require('../controllers/recordController');
 
 const router = express.Router();
@@ -34,6 +35,13 @@ router.use(requireAuth);
 
 router.get('/', listRecords);
 router.post('/', recordValidator, validateRequest, createRecord);
+
+// Excel/CSV toplu yükləmə — fayl xam binar gövdə kimi qəbul edilir.
+router.post(
+  '/import',
+  express.raw({ type: () => true, limit: '4mb' }),
+  importRecords
+);
 router.get('/:id', validateRecordId, getRecord);
 router.put('/:id', validateRecordId, recordValidator, validateRequest, updateRecord);
 router.delete('/:id', validateRecordId, deleteRecord);
