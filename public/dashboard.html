@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Müştəri paneli — DataGuard</title>
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/import.css" />
 </head>
 <body class="page-dashboard">
   <div class="app-shell">
@@ -313,6 +314,58 @@
                   <span class="spinner" data-spinner hidden aria-hidden="true"></span>
                 </button>
                 <button class="btn btn-ghost" type="reset">Formu təmizlə</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel-card panel-card-narrow">
+            <header class="panel-card-head">
+              <h2>Excel / CSV ilə toplu yükləmə</h2>
+              <span class="pill pill-soft">Toplu</span>
+            </header>
+
+            <p class="panel-note">
+              Bütün işçilərin məlumatlarını bir fayldan yükləyin. Əl ilə bir-bir daxil
+              etmək lazım deyil. Maksimum fayl ölçüsü 4 MB, maksimum 3000 sətir.
+            </p>
+
+            <form class="form" data-import-form novalidate>
+              <div class="import-drop" data-import-drop>
+                <input
+                  class="import-input"
+                  id="importFile"
+                  name="file"
+                  type="file"
+                  accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                  data-import-file
+                />
+                <label class="import-label" for="importFile">
+                  <strong>Fayl seçin</strong>
+                  <span>CSV və ya Excel (.xlsx)</span>
+                </label>
+                <p class="import-file" data-import-filename hidden></p>
+              </div>
+
+              <ul class="import-hint">
+                <li>
+                  Sütunlar: <strong>Ad, Soyad, E-poçt, Telefon</strong> (mütləq) və
+                  <strong>Ünvan, Əlavə məlumat</strong> (könüllü).
+                </li>
+                <li>Birinci sətir başlıq ola bilər. Başlıq yoxdursa, sütunlar bu sıra ilə oxunur.</li>
+                <li>Səhvi olan sətirlər yüklənmir — onların səbəbi aşağıda göstərilir.</li>
+              </ul>
+
+              <div class="form-alert" data-import-alert role="alert" hidden></div>
+              <div class="import-errors" data-import-errors hidden></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" data-import-submit>
+                  <span data-submit-text>Faylı yüklə</span>
+                  <span class="spinner" data-spinner hidden aria-hidden="true"></span>
+                </button>
+                <button class="btn btn-ghost" type="button" data-import-template>
+                  Nümunə CSV yüklə
+                </button>
               </div>
             </form>
           </article>
