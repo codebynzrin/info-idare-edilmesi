@@ -2,6 +2,11 @@
 
 const mongoose = require('mongoose');
 const CustomerRecord = require('../models/CustomerRecord');
+const {
+  parseSpreadsheet,
+  buildImportRecords,
+  MAX_ROWS,
+} = require('../utils/spreadsheetImport');
 
 const NOT_FOUND_MESSAGE = 'Belə bir məlumat qeydi tapılmadı.';
 
@@ -141,10 +146,79 @@ async function deleteRecord(req, res, next) {
   }
 }
 
+/**
+ * POST /api/records/import
+ * Excel/CSV faylından toplu məlumat yükləmə.
+ * Fayl xam (binary) gövdə kimi gəlir, adı ?filename= sorğu parametrindədir.
+ */
+async function importRecords(req, res, next) {
+  try {
+    const buffer = Buffer.isBuffer(req.body) ? req.body : null;
+
+    if (!buffer || buffer.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Fayl göndərilmədi. Zəhmət olmasa CSV və ya Excel faylı seçin.',
+      });
+    }
+
+    let rows;
+
+    try {
+      rows = parseSpreadsheet(buffer, req.query.filename);
+    } catch (error) {
+      return res.status(400).json({
+        success: false,
+        message: error.message || 'Faylı oxumaq mümkün olmadı.',
+      });
+    }
+
+    const result = buildImportRecords(rows);
+
+    if (result.records.length === 0) {
+      return res.status(422).json({
+        success: false,
+        message:
+          result.total === 0
+            ? 'Faylda məlumat sətri tapılmadı.'
+            : 'Faylda düzgün məlumat sətri tapılmadı. Səhvləri düzəldin və yenidən yükləyin.',
+        imported: 0,
+        failed: result.errors.length,
+        total: result.total,
+        maxRows: MAX_ROWS,
+        errors: result.errors,
+      });
+    }
+
+    if (result.records.length > MAX_ROWS) {
+      return res.status(422).json({
+        success: false,
+        message: `Bir dəfəyə ən çoxu ${MAX_ROWS} sətir yükləmək olar.`,
+      });
+    }
+
+    const created = await CustomerRecord.insertMany(
+      result.records.map((record) => ({ ...record, owner: req.user._id }))
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: `${created.length} məlumat uğurla əlavə edildi.`,
+      imported: created.length,
+      failed: result.errors.length,
+      total: result.total,
+      errors: result.errors,
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   listRecords,
   getRecord,
   createRecord,
   updateRecord,
   deleteRecord,
+  importRecords,
 };
